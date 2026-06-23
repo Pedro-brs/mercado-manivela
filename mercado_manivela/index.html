@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manivela - Super Ofertas (POO)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;800;900&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+  <nav class="navbar">
+    <a class="logo" onclick="app.navigate('home')">
+      <div class="logo-icon">
+        <svg viewBox="0 0 42 42" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <rect x="6" y="10" width="30" height="22" rx="5" fill="#F5C800" />
+          <rect x="11" y="15" width="8" height="8" rx="2" fill="#8B1A5A" />
+          <rect x="23" y="15" width="8" height="8" rx="2" fill="#8B1A5A" />
+          <rect x="14" y="27" width="14" height="3" rx="1.5" fill="#8B1A5A" />
+          <rect x="18" y="5" width="6" height="6" rx="3" fill="#F5C800" />
+          <line x1="21" y1="5" x2="21" y2="10" stroke="#F5C800" stroke-width="2" />
+          <rect x="0" y="17" width="6" height="4" rx="2" fill="#F5C800" />
+          <rect x="36" y="17" width="6" height="4" rx="2" fill="#F5C800" />
+        </svg>
+      </div>
+      <span class="logo-text">Manivela</span>
+    </a>
+
+    <div class="search-bar">
+      <span class="search-icon">🔍</span>
+      <input type="text" placeholder="Pesquise sua promoção" id="searchInput" oninput="app.catalog.buscar(this.value)">
+    </div>
+
+    <div class="nav-actions">
+      <button class="btn-categorias" onclick="app.navigate('admin')">CATEGORIAS</button>
+      <button class="icon-btn" onclick="app.navigate('login')">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <circle cx="14" cy="10" r="6" stroke="currentColor" stroke-width="2.2" />
+          <path d="M4 26c0-5.523 4.477-10 10-10s10 4.477 10 10" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" />
+        </svg>
+      </button>
+      <button class="icon-btn" onclick="app.navigate('cart')" style="position:relative">
+        <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+          <path d="M3 3h2.5l3.5 14h12l3-9H8" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"
+            stroke-linejoin="round" />
+          <circle cx="12" cy="23" r="2" fill="currentColor" />
+          <circle cx="21" cy="23" r="2" fill="currentColor" />
+        </svg>
+        <span class="cart-badge" id="cartBadge">0</span>
+      </button>
+    </div>
+  </nav>
+
+  <div id="page-home" class="page active">
+    <div class="home-layout">
+      <div class="super-badge-wrapper">
+        <div class="super-badge">
+          <span class="robot">🤖</span>
+          <div class="super">SUPER</div>
+          <div class="ofertas">OFERTAS</div>
+          <div class="brand-pill">$ Manivela $</div>
+        </div>
+      </div>
+      <div style="display:flex; flex-direction:column;">
+        <div class="featured-products" id="featuredGrid"></div>
+        <div class="products-section">
+          <div class="products-grid" id="productsGrid"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="page-login" class="page">
+    <div class="auth-page">
+      <div class="auth-card">
+        <h2>LOGIN</h2>
+        <div class="form-group">
+          <label>E-MAIL OU USUÁRIO</label>
+          <input type="text" placeholder="DIGITE E-MAIL/USUÁRIO" id="loginUser">
+        </div>
+        <div class="form-group">
+          <label>SENHA</label>
+          <input type="password" placeholder="DIGITE SUA SENHA" id="loginPass">
+        </div>
+        <button class="btn-primary" onclick="app.auth.login()">ENTRAR</button>
+        <div class="auth-links">
+          Não tem conta? <a onclick="app.navigate('register')">Cadastre-se</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="page-register" class="page">
+    <div class="auth-page">
+      <div class="auth-card">
+        <h2>CADASTRAR-SE</h2>
+        <div class="form-group">
+          <label>E-MAIL</label>
+          <input type="email" placeholder="DIGITE SEU E-MAIL" id="regEmail">
+        </div>
+        <div class="form-group">
+          <label>USUÁRIO</label>
+          <input type="text" placeholder="INFORME SEU USUÁRIO" id="regUser">
+        </div>
+        <div class="form-group">
+          <label>SENHA</label>
+          <input type="password" placeholder="DIGITE SUA SENHA" id="regPass">
+        </div>
+        <div class="form-group">
+          <label>TELEFONE</label>
+          <input type="tel" placeholder="INFORME SEU TELEFONE" id="regPhone" oninput="app.auth.mascaraTelefone(this)">
+        </div>
+        <button class="btn-primary" onclick="app.auth.registrar()">CADASTRAR</button>
+        <div class="auth-links">
+          Já tem conta? <a onclick="app.navigate('login')">Entrar</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="page-cart" class="page">
+    <div class="cart-page">
+      <div class="cart-title">Meu Carrinho</div>
+      <div class="cart-container">
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-summary">
+          <h3>RESUMO DO PEDIDO</h3>
+          <div class="summary-row"><span>Subtotal</span><span id="subtotal">R$ 0,00</span></div>
+          <div class="summary-row"><span>Desconto cupom</span><span id="discountRow" style="color:green">-R$ 0,00</span>
+          </div>
+          <div class="summary-row"><span>Frete</span><span id="freightRow">R$ 0,00</span></div>
+          <div class="summary-row total"><span>TOTAL</span><span id="cartTotal">R$ 0,00</span></div>
+          <div class="coupon-area">
+            <input type="text" placeholder="Código do cupom" id="couponInput"
+              oninput="this.value=this.value.toUpperCase()">
+            <button class="btn-coupon" onclick="app.carrinho.aplicarCupom()">APLICAR</button>
+          </div>
+          <div class="coupon-msg" id="couponMsg"></div>
+          <button class="btn-checkout" onclick="app.carrinho.finalizar()">FINALIZAR PEDIDO</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="page-admin" class="page">
+    <div class="admin-page">
+      <div class="admin-title">PAINEL ADMINISTRATIVO</div>
+      <div class="admin-subtitle">Gerencie produtos, usuários, preços, quilometragens e cupons (POO)</div>
+
+      <div class="admin-tabs">
+        <button class="tab-btn active" onclick="app.admin.trocarAba('produtos', event)">Produtos</button>
+        <button class="tab-btn" onclick="app.admin.trocarAba('usuarios', event)">Usuários</button>
+        <button class="tab-btn" onclick="app.admin.trocarAba('cupons', event)">Cupons</button>
+        <button class="tab-btn" onclick="app.admin.trocarAba('quilometragem', event)">Quilometragem</button>
+      </div>
+
+      <div class="admin-panel active" id="tab-produtos">
+        <h3>PRODUTOS</h3>
+        <div class="crud-form">
+          <div><label>Nome do Produto</label><input type="text" id="p-nome" placeholder="Ex: Milho KG"></div>
+          <div><label>Preço (R$)</label><input type="number" id="p-preco" placeholder="10.99" step="0.01"></div>
+          <div>
+            <label>Unidade</label>
+            <select id="p-unidade">
+              <option value="KG">KG</option>
+              <option value="UN">Unidade</option>
+              <option value="LITRO">Litro</option>
+              <option value="CAIXA">Caixa</option>
+            </select>
+          </div>
+          <div>
+            <label>Categoria</label>
+            <select id="p-cat">
+              <option>Hortifruti</option>
+              <option>Grãos</option>
+              <option>Bebidas</option>
+              <option>Laticínios</option>
+              <option>Carnes</option>
+            </select>
+          </div>
+          <button class="btn-add" onclick="app.admin.adicionarProduto()">+ ADICIONAR PRODUTO</button>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nome</th>
+              <th>Preço</th>
+              <th>Unidade</th>
+              <th>Categoria</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="produtosTable"></tbody>
+        </table>
+      </div>
+
+      <div class="admin-panel" id="tab-usuarios">
+        <h3>USUÁRIOS</h3>
+        <div class="crud-form">
+          <div><label>Nome</label><input type="text" id="u-nome" placeholder="Nome completo"></div>
+          <div><label>E-mail</label><input type="email" id="u-email" placeholder="email@exemplo.com"></div>
+          <div><label>Telefone</label><input type="tel" id="u-tel" placeholder="(11) 99999-9999"></div>
+          <div>
+            <label>Perfil</label>
+            <select id="u-perfil">
+              <option>Cliente</option>
+              <option>Entregador</option>
+              <option>Admin</option>
+            </select>
+          </div>
+          <button class="btn-add" onclick="app.admin.adicionarUsuario()">+ ADICIONAR USUÁRIO</button>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Nome</th>
+              <th>E-mail</th>
+              <th>Telefone</th>
+              <th>Perfil</th>
+              <th>Status</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="usuariosTable"></tbody>
+        </table>
+      </div>
+
+      <div class="admin-panel" id="tab-cupons">
+        <h3>CUPONS</h3>
+        <div class="crud-form">
+          <div><label>Código do Cupom</label><input type="text" id="c-codigo" placeholder="Ex: MILHO10"
+              oninput="this.value=this.value.toUpperCase()"></div>
+          <div><label>Desconto (%)</label><input type="number" id="c-desconto" placeholder="10" min="1" max="100"></div>
+          <div class="full-width"><label>Descrição</label><input type="text" id="c-desc"
+              placeholder="Ex: 10% de desconto em milho"></div>
+          <button class="btn-add" onclick="app.admin.adicionarCupom()">+ CRIAR CUPOM</button>
+        </div>
+        <div class="coupon-grid" id="cuponsGrid"></div>
+      </div>
+
+      <div class="admin-panel" id="tab-quilometragem">
+        <h3>GERENCIAR ROTAS & FRETE</h3>
+        <div class="crud-form">
+          <div><label>Bairro / Região</label><input type="text" id="q-bairro" placeholder="Ex: Centro"></div>
+          <div><label>Distância (km)</label><input type="number" id="q-km" placeholder="5.2" step="0.1"></div>
+          <div><label>Valor do Frete (R$)</label><input type="number" id="q-frete" placeholder="8.90" step="0.01"></div>
+          <div><label>Tempo Estimado</label><input type="text" id="q-tempo" placeholder="Ex: 30-45 min"></div>
+          <button class="btn-add" onclick="app.admin.adicionarRota()">+ ADICIONAR ROTA</button>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Bairro/Região</th>
+              <th>Distância</th>
+              <th>Frete</th>
+              <th>Tempo</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="rotasTable"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="productModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="app.modal.fechar()">✕</button>
+      <img class="modal-img" id="modal-img" src="" alt="">
+      <div class="modal-name" id="modal-name"></div>
+      <div class="modal-unit" id="modal-unit"></div>
+      <div class="modal-price">
+        <span class="currency">R$</span>
+        <span class="value" id="modal-value"></span>
+        <span class="cents" id="modal-cents"></span>
+      </div>
+      <div class="modal-km" id="modal-km"></div>
+      <button class="btn-add-cart" onclick="app.modal.adicionarAoCarrinho()">ADICIONAR AO CARRINHO</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
